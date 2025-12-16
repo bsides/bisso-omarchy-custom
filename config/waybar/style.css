@@ -1,4 +1,4 @@
-@import "../omarchy/current/theme/waybar.css";
+@import '../omarchy/current/theme/waybar.css';
 
 * {
   background-color: @background;
@@ -7,8 +7,18 @@
   border: none;
   border-radius: 0;
   min-height: 0;
-  font-family: 'JetBrainsMono Nerd Font';
+  font-family: 'Recursive Mono Linear Static';
   font-size: 12px;
+}
+
+#custom-update.updates {
+  font-size: 10px;
+  /* opcional: só pra “dar vida”, sem virar carnaval */
+  opacity: 1;
+}
+
+#custom-update.hidden {
+  opacity: 1;
 }
 
 .modules-left {

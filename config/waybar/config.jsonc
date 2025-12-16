@@ -1,11 +1,15 @@
 {
   "reload_style_on_change": true,
-  "layer": "top",
-  "position": "top",
+  "layer": "bottom",
+  "position": "bottom",
   "spacing": 0,
   "height": 26,
   "modules-left": ["custom/omarchy", "hyprland/workspaces"],
-  "modules-center": ["clock", "custom/update", "custom/screenrecording-indicator"],
+  "modules-center": [
+    "clock",
+    "custom/update",
+    "custom/screenrecording-indicator"
+  ],
   "modules-right": [
     "group/tray-expander",
     "bluetooth",
@@ -17,9 +21,11 @@
   "hyprland/workspaces": {
     "on-click": "activate",
     "format": "{icon}",
+    "all-outputs": false,
+    "sort-by-number": true,
     "format-icons": {
-      "default": "",
-      "1": "1",
+      "default": "󱓻",
+      "1": "MAIN",
       "2": "2",
       "3": "3",
       "4": "4",
@@ -28,15 +34,12 @@
       "7": "7",
       "8": "8",
       "9": "9",
-      "10": "0",
+      "10": "10",
       "active": "󱓻"
     },
     "persistent-workspaces": {
-      "1": [],
-      "2": [],
-      "3": [],
-      "4": [],
-      "5": []
+      "DP-2": [6, 7, 8, 9, 10],
+      "DP-3": [1, 2, 3, 4, 5]
     }
   },
   "custom/omarchy": {
@@ -45,13 +48,22 @@
     "on-click-right": "xdg-terminal-exec",
     "tooltip-format": "Omarchy Menu\n\nSuper + Alt + Space"
   },
+  // "custom/update": {
+  //   "format": "",
+  //   "exec": "omarchy-update-available",
+  //   "on-click": "omarchy-launch-floating-terminal-with-presentation omarchy-update",
+  //   "tooltip-format": "Omarchy update available",
+  //   "signal": 7,
+  //   "interval": 21600
+  // },
   "custom/update": {
-    "format": "",
-    "exec": "omarchy-update-available",
-    "on-click": "omarchy-launch-floating-terminal-with-presentation omarchy-update",
-    "tooltip-format": "Omarchy update available",
+    "format": " {}",
+    "exec": "~/.local/bin/cachyos-updates-waybar",
+    "return-type": "json",
+    "interval": 900,
     "signal": 7,
-    "interval": 21600
+    "on-click": "omarchy-launch-floating-terminal-with-presentation paru",
+    "on-click-right": "omarchy-launch-floating-terminal-with-presentation sudo pacman -Syu"
   },
 
   "cpu": {
